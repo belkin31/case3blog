@@ -1,0 +1,8 @@
+node_modules
+.tmp
+.cache
+build
+.strapi
+.env
+*.log
+.git

@@ -1,0 +1,36 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: blog-strapi
+    restart: unless-stopped
+    ports:
+      - "1337:1337"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 1337
+      APP_KEYS: ${APP_KEYS:-blogKey1,blogKey2,blogKey3,blogKey4}
+      API_TOKEN_SALT: ${API_TOKEN_SALT:-blogApiTokenSalt}
+      ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET:-blogAdminJwtSecret}
+      TRANSFER_TOKEN_SALT: ${TRANSFER_TOKEN_SALT:-blogTransferSalt}
+      JWT_SECRET: ${JWT_SECRET:-blogJwtSecret}
+      DATABASE_FILENAME: .tmp/data.db
+    volumes:
+      - strapi_data:/app/.tmp
+      - strapi_uploads:/app/public/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: blog-frontend
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+
+volumes:
+  strapi_data:
+  strapi_uploads:
